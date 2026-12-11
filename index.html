@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareBridge | Connecting Hearts. Saving Lives.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f6f9fc;color:#183044}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000d}
+.logo{font-size:25px;font-weight:bold;color:#087e79}
+.logo span{color:#183044}
+select{padding:9px;border:1px solid #ddd;border-radius:8px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#073f49,#087e79);color:white}
+.hero h1{font-size:38px;max-width:600px;line-height:1.2}
+.hero p{margin:18px 0;line-height:1.7;max-width:520px}
+.btn{display:inline-block;padding:13px 22px;background:#f5c65b;color:#183044;border:0;border-radius:8px;font-weight:bold;text-decoration:none;cursor:pointer}
+section{padding:45px 7%}
+h2{text-align:center;margin-bottom:25px;font-size:27px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;padding:25px;border-radius:13px;box-shadow:0 5px 20px #1830440c}
+.card h3{color:#087e79;margin-bottom:12px}
+.card p{line-height:1.6;color:#61717d}
+form{background:white;padding:25px;border-radius:13px;max-width:550px;margin:auto;box-shadow:0 5px 20px #1830440c}
+input,textarea{width:100%;padding:12px;margin:9px 0 17px;border:1px solid #dce3e8;border-radius:8px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+form button{width:100%}
+.note{text-align:center;font-size:13px;color:#71808a;margin-top:14px}
+footer{background:#102f3b;color:white;text-align:center;padding:25px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Care<span>Bridge</span></div>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="bn">বাংলা</option>
+<option value="ar">العربية</option>
+</select>
+</header>
+
+<div class="hero">
+<h1 id="heading">Connecting Hearts. Saving Lives.</h1>
+<p id="intro">A bridge between patients in Bangladesh and generous donors around the world. Together, we can help people access the medical care they need.</p>
+<a href="#register" class="btn" id="helpBtn">Apply for Medical Help</a>
+</div>
+
+<section>
+<h2 id="missionTitle">Our Mission</h2>
+<div class="cards">
+<div class="card"><h3 id="c1">❤️ Compassion</h3><p id="p1">Bringing people together to support patients who need medical assistance.</p></div>
+<div class="card"><h3 id="c2">🛡️ Verification</h3><p id="p2">Applications are reviewed by our human admin team before approval.</p></div>
+<div class="card"><h3 id="c3">🌍 Global Support</h3><p id="p3">Donors worldwide can help patients across Bangladesh.</p></div>
+</div>
+</section>
+
+<section id="register">
+<h2 id="formTitle">Apply for Medical Support</h2>
+<form onsubmit="submitForm(event)">
+<label id="nameLabel">Patient Name</label>
+<input type="text" required placeholder="Enter patient name">
+<label id="ageLabel">Age</label>
+<input type="number" required min="0" placeholder="Patient age">
+<label id="districtLabel">District</label>
+<input type="text" required placeholder="District name">
+<label id="diseaseLabel">Medical Condition</label>
+<input type="text" required placeholder="Disease or medical condition">
+<label id="hospitalLabel">Hospital Name</label>
+<input type="text" required placeholder="Hospital name">
+<label id="costLabel">Estimated Medical Cost (BDT)</label>
+<input type="number" required min="1" placeholder="Amount in taka">
+<label id="reportLabel">Medical Report</label>
+<input type="file" accept=".pdf,.jpg,.jpeg,.png">
+<label><input type="checkbox" required style="width:auto"> <span id="consent">I confirm that the information is accurate.</span></label>
+<button class="btn" type="submit" id="submitBtn">Submit Application</button>
+<p class="note" id="disclaimer">Demo only: this form does not send or save your information.</p>
+</form>
+</section>
+
+<section>
+<h2 id="donateTitle">Support a Patient</h2>
+<div class="card" style="text-align:center">
+<p id="donateText">Your kindness can make a difference in someone's life. Our future platform will connect global donors with verified medical needs.</p>
+<br>
+<a href="#register" class="btn" id="donateBtn">Learn More</a>
+</div>
+</section>
+
+<footer>
+<strong>CareBridge</strong><br>
+Connecting Hearts. Saving Lives.<br>
+© 2026 CareBridge
+</footer>
+
+<script>
+const translations={
+en:{
+heading:"Connecting Hearts. Saving Lives.",
+intro:"A bridge between patients in Bangladesh and generous donors around the world. Together, we can help people access the medical care they need.",
+helpBtn:"Apply for Medical Help",missionTitle:"Our Mission",
+c1:"❤️ Compassion",p1:"Bringing people together to support patients who need medical assistance.",
+c2:"🛡️ Verification",p2:"Applications are reviewed by our human admin team before approval.",
+c3:"🌍 Global Support",p3:"Donors worldwide can help patients across Bangladesh.",
+formTitle:"Apply for Medical Support",nameLabel:"Patient Name",ageLabel:"Age",
+districtLabel:"District",diseaseLabel:"Medical Condition",hospitalLabel:"Hospital Name",
+costLabel:"Estimated Medical Cost (BDT)",reportLabel:"Medical Report",
+consent:"I confirm that the information is accurate.",submitBtn:"Submit Application",
+disclaimer:"Demo only: this form does not send or save your information.",
+donateTitle:"Support a Patient",donateText:"Your kindness can make a difference in someone's life. Our future platform will connect global donors with verified medical needs.",
+donateBtn:"Learn More"
+},
+bn:{
+heading:"হৃদয়ের সংযোগ। জীবন বাঁচানোর অঙ্গীকার।",
+intro:"বাংলাদেশের অসুস্থ রোগীদের সঙ্গে বিশ্বের দানশীল মানুষদের সংযোগ তৈরি করাই আমাদের লক্ষ্য।",
+helpBtn:"চিকিৎসা সহায়তার আবেদন",missionTitle:"আমাদের লক্ষ্য",
+c1:"❤️ সহমর্মিতা",p1:"চিকিৎসার প্রয়োজন এমন মানুষের পাশে সবাইকে দাঁড় করানো।",
+c2:"🛡️ যাচাই",p2:"অনুমোদনের আগে আমাদের অ্যাডমিন টিম আবেদন যাচাই করবে।",
+c3:"🌍 বিশ্বব্যাপী সহায়তা",p3:"বিশ্বের যেকোনো প্রান্ত থেকে বাংলাদেশের রোগীদের সহায়তা করা যাবে।",
+formTitle:"চিকিৎসা সহায়তার আবেদন",nameLabel:"রোগীর নাম",ageLabel:"বয়স",
+districtLabel:"জেলা",diseaseLabel:"রোগের বিবরণ",hospitalLabel:"হাসপাতালের নাম",
+costLabel:"আনুমানিক চিকিৎসার খরচ (টাকা)",reportLabel:"মেডিকেল রিপোর্ট",
+consent:"আমি নিশ্চিত করছি যে তথ্যগুলো সঠিক।",submitBtn:"আবেদন জমা দিন",
+disclaimer:"শুধু ডেমো: এই ফর্মের তথ্য কোথাও জমা বা সংরক্ষণ হয় না।",
+donateTitle:"একজন রোগীর পাশে দাঁড়ান",donateText:"আপনার সহায়তা একজন মানুষের জীবনে পরিবর্তন আনতে পারে।",
+donateBtn:"আরও জানুন"
+},
+ar:{
+heading:"نربط القلوب. ننقذ الأرواح.",
+intro:"جسر يربط المرضى في بنغلاديش بالمتبرعين من جميع أنحاء العالم.",
+helpBtn:"طلب المساعدة الطبية",missionTitle:"مهمتنا",
+c1:"❤️ التعاطف",p1:"نجمع الناس لدعم المرضى المحتاجين إلى المساعدة الطبية.",
+c2:"🛡️ التحقق",p2:"يراجع فريق الإدارة الطلبات قبل الموافقة عليها.",
+c3:"🌍 دعم عالمي",p3:"يمكن للمتبرعين حول العالم مساعدة المرضى في بنغلاديش.",
+formTitle:"طلب الدعم الطبي",nameLabel:"اسم المريض",ageLabel:"العمر",
+districtLabel:"المنطقة",diseaseLabel:"الحالة الطبية",hospitalLabel:"اسم المستشفى",
+costLabel:"التكلفة الطبية المقدرة (تاكا)",reportLabel:"التقرير الطبي",
+consent:"أؤكد أن المعلومات صحيحة.",submitBtn:"إرسال الطلب",
+disclaimer:"نسخة تجريبية فقط: لا يتم إرسال المعلومات أو حفظها.",
+donateTitle:"ادعم مريضاً",donateText:"يمكن لمساعدتك أن تحدث فرقاً في حياة شخص ما.",
+donateBtn:"اعرف المزيد"
+}
+};
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+Object.keys(t).forEach(id=>{
+const el=document.getElementById(id);
+if(el)el.textContent=t[id];
+});
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+}
+function submitForm(e){
+e.preventDefault();
+alert("Demo only. Your application has not been sent or saved. Database connection is still required.");
+}
+</script>
+</body>
+</html>
